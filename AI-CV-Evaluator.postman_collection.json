@@ -1,0 +1,270 @@
+{
+	"info": {
+		"_postman_id": "92ab1d85-0a3a-4979-a69c-8eb8aede13e5",
+		"name": "AI-CV-Evaluator",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32106946"
+	},
+	"item": [
+		{
+			"name": "Get Result",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/:job_id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						":job_id"
+					],
+					"variable": [
+						{
+							"key": "job_id",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Processing",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/result/:job_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"result",
+								":job_id"
+							],
+							"variable": [
+								{
+									"key": "job_id",
+									"value": "9a30fd876a9d441694c83093d65d3af7"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "date",
+							"value": "Sun, 09 Nov 2025 07:30:39 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "87"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"9a30fd876a9d441694c83093d65d3af7\",\n    \"status\": \" queued | processing\",\n    \"result\": null\n}"
+				},
+				{
+					"name": "Get Result",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/result/:job_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"result",
+								":job_id"
+							],
+							"variable": [
+								{
+									"key": "job_id",
+									"value": "9a30fd876a9d441694c83093d65d3af7"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "date",
+							"value": "Sun, 09 Nov 2025 07:31:00 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "14818"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"9a30fd876a9d441694c83093d65d3af7\",\n    \"status\": \"completed\",\n    \"result\": {\n        \"raw\": {\n            \"cv_raw\": \"```json\\n{\\n  \\\"technical_skills\\\": 5,\\n  \\\"experience_level\\\": 1,\\n  \\\"achievements\\\": 4,\\n  \\\"cultural_fit\\\": 4,\\n  \\\"cv_feedback\\\": \\\"The candidate demonstrates an excellent match in technical skills, particularly with strong exposure to AI/LLM concepts, model development (BERT, BERTopic, IndoBERT), and practical application in projects like SIAKSA ULM. They possess a solid foundation in multiple backend languages (Python, Node.js, Java, PHP, Typescript) and frameworks (Laravel, Loopback, Flask), database management (MySQL), and RESTful API development, which aligns well with the job requirements. While the candidate explicitly states 4 months of hands-on experience, placing them at the entry level, their projects showcase significant contributions, including measurable outcomes like a 50% improvement in data analysis efficiency and performance optimization for APIs. Their profile and experience consistently highlight strong teamwork, collaborative problem-solving, and a clear eagerness to learn, indicating a good cultural fit. Areas for potential growth or further inquiry include explicit experience with cloud technologies (AWS, Google Cloud, Azure), security compliance, and advanced user authentication/authorization patterns, as well as clarification on the 'Sep 2025 – Oct 2025' date for the Junior Machine Learning Engineer role.\\\"\\n}\\n```\",\n            \"proj_raw\": \"```json\\n{\\n  \\\"correctness\\\": 5,\\n  \\\"code_quality\\\": 5,\\n  \\\"resilience\\\": 5,\\n  \\\"documentation\\\": 5,\\n  \\\"creativity\\\": 5,\\n  \\\"project_feedback\\\": \\\"The candidate's project report demonstrates an exceptional understanding of the case study brief and backend engineering principles combined with advanced AI workflows. All core requirements, including API endpoints, asynchronous processing, RAG implementation, and LLM chaining for CV and project evaluation, are thoroughly addressed with well-justified design choices.\\\\n\\\\n**Correctness:** The proposed architecture, data flow, and component interactions are fully aligned with the brief's objectives. The detailed breakdown of API endpoints, database schemas, and the evaluation pipeline (CV, Project, Final Synthesis) shows a complete and correct interpretation of the requirements.\\\\n\\\\n**Code Quality (based on design):** While no code was provided, the report's emphasis on modularity (e.g., LLM provider adapter), clear separation of concerns, well-structured database schemas for auditability and traceability, and the use of robust tools like Celery with appropriate configurations (`acks_late=True`, idempotent tasks) strongly indicates a high standard for code quality and maintainability.\\\\n\\\\n**Resilience & Error Handling:** This is a standout aspect. The candidate has gone above and beyond by implementing comprehensive strategies for resilience, including: \\\\n- Robust asynchronous task handling with Celery (retries, exponential backoff).\\\\n- Sophisticated LLM API failure management (retries, exponential backoff, transient vs. permanent error classification, circuit breaker pattern).\\\\n- Advanced LLM output validation (`jsonschema`), a repair loop with re-prompting, and deterministic fallback heuristics for critical failures.\\\\n- Consideration for various edge cases like poorly parsed PDFs, oversized documents, non-English content, and rate limiting. \\\\nThis demonstrates a production-ready mindset.\\\\n\\\\n**Documentation & Explanation:** The report is exceptionally clear, well-structured, and insightful. Every design decision is thoroughly explained and justified, from the choice of LLM and vector database to prompt engineering strategies and error handling mechanisms. The detailed descriptions of database schemas and workflow logic make the proposed system easy to understand and evaluate.\\\\n\\\\n**Creativity:** The candidate exhibits outstanding creativity through several thoughtful enhancements and proactive solutions:\\\\n- The inclusion of a `/health` endpoint for monitoring.\\\\n- Storing `parsed_text` in the database for efficient reprocessing.\\\\n- Implementing a local `SentenceTransformer` fallback for embeddings.\\\\n- The explicit LLM output repair loop and the development of deterministic fallback heuristics (e.g., keyword counts, README presence) for robust scoring even when LLM calls fail.\\\\n- The circuit breaker pattern for LLM API failures.\\\\n- Comprehensive observability features, including persisting raw LLM outputs, retrieved contexts, and exact prompts for auditability. \\\\nThese additions significantly enhance the system's robustness, maintainability, and overall value, demonstrating a deep understanding of real-world challenges in AI-driven backend services.\\\"\\n}\\n```\"\n        },\n        \"cv_feedback\": \"The candidate demonstrates an excellent match in technical skills, particularly with strong exposure to AI/LLM concepts, model development (BERT, BERTopic, IndoBERT), and practical application in projects like SIAKSA ULM. They possess a solid foundation in multiple backend languages (Python, Node.js, Java, PHP, Typescript) and frameworks (Laravel, Loopback, Flask), database management (MySQL), and RESTful API development, which aligns well with the job requirements. While the candidate explicitly states 4 months of hands-on experience, placing them at the entry level, their projects showcase significant contributions, including measurable outcomes like a 50% improvement in data analysis efficiency and performance optimization for APIs. Their profile and experience consistently highlight strong teamwork, collaborative problem-solving, and a clear eagerness to learn, indicating a good cultural fit. Areas for potential growth or further inquiry include explicit experience with cloud technologies (AWS, Google Cloud, Azure), security compliance, and advanced user authentication/authorization patterns, as well as clarification on the 'Sep 2025 – Oct 2025' date for the Junior Machine Learning Engineer role.\",\n        \"cv_breakdown\": {\n            \"cv_feedback\": \"The candidate demonstrates an excellent match in technical skills, particularly with strong exposure to AI/LLM concepts, model development (BERT, BERTopic, IndoBERT), and practical application in projects like SIAKSA ULM. They possess a solid foundation in multiple backend languages (Python, Node.js, Java, PHP, Typescript) and frameworks (Laravel, Loopback, Flask), database management (MySQL), and RESTful API development, which aligns well with the job requirements. While the candidate explicitly states 4 months of hands-on experience, placing them at the entry level, their projects showcase significant contributions, including measurable outcomes like a 50% improvement in data analysis efficiency and performance optimization for APIs. Their profile and experience consistently highlight strong teamwork, collaborative problem-solving, and a clear eagerness to learn, indicating a good cultural fit. Areas for potential growth or further inquiry include explicit experience with cloud technologies (AWS, Google Cloud, Azure), security compliance, and advanced user authentication/authorization patterns, as well as clarification on the 'Sep 2025 – Oct 2025' date for the Junior Machine Learning Engineer role.\",\n            \"achievements\": 4,\n            \"cultural_fit\": 4,\n            \"experience_level\": 1,\n            \"technical_skills\": 5\n        },\n        \"cv_match_rate\": 0.73,\n        \"project_score\": 5,\n        \"overall_summary\": \"The candidate demonstrates exceptional technical proficiency in AI/LLM concepts, model development, and a robust foundation in multiple backend languages and frameworks, as evidenced by their CV and practical project applications. Despite explicitly stating only four months of hands-on experience, their project report showcases an outstanding understanding of complex backend engineering principles, advanced AI workflows, and a production-ready mindset, particularly in resilience, error handling, and creative problem-solving. They exhibit a strong cultural fit through collaborative problem-solving and eagerness to learn. While their experience with cloud technologies, security compliance, and advanced authentication patterns could be further developed, their demonstrated ability to design and implement highly robust, scalable, and well-documented systems far exceeds typical entry-level expectations. We recommend focusing on gaining practical experience in cloud environments and security best practices to complement their already impressive core backend and AI skills.\",\n        \"project_feedback\": \"The candidate's project report demonstrates an exceptional understanding of the case study brief and backend engineering principles combined with advanced AI workflows. All core requirements, including API endpoints, asynchronous processing, RAG implementation, and LLM chaining for CV and project evaluation, are thoroughly addressed with well-justified design choices.\\n\\n**Correctness:** The proposed architecture, data flow, and component interactions are fully aligned with the brief's objectives. The detailed breakdown of API endpoints, database schemas, and the evaluation pipeline (CV, Project, Final Synthesis) shows a complete and correct interpretation of the requirements.\\n\\n**Code Quality (based on design):** While no code was provided, the report's emphasis on modularity (e.g., LLM provider adapter), clear separation of concerns, well-structured database schemas for auditability and traceability, and the use of robust tools like Celery with appropriate configurations (`acks_late=True`, idempotent tasks) strongly indicates a high standard for code quality and maintainability.\\n\\n**Resilience & Error Handling:** This is a standout aspect. The candidate has gone above and beyond by implementing comprehensive strategies for resilience, including: \\n- Robust asynchronous task handling with Celery (retries, exponential backoff).\\n- Sophisticated LLM API failure management (retries, exponential backoff, transient vs. permanent error classification, circuit breaker pattern).\\n- Advanced LLM output validation (`jsonschema`), a repair loop with re-prompting, and deterministic fallback heuristics for critical failures.\\n- Consideration for various edge cases like poorly parsed PDFs, oversized documents, non-English content, and rate limiting. \\nThis demonstrates a production-ready mindset.\\n\\n**Documentation & Explanation:** The report is exceptionally clear, well-structured, and insightful. Every design decision is thoroughly explained and justified, from the choice of LLM and vector database to prompt engineering strategies and error handling mechanisms. The detailed descriptions of database schemas and workflow logic make the proposed system easy to understand and evaluate.\\n\\n**Creativity:** The candidate exhibits outstanding creativity through several thoughtful enhancements and proactive solutions:\\n- The inclusion of a `/health` endpoint for monitoring.\\n- Storing `parsed_text` in the database for efficient reprocessing.\\n- Implementing a local `SentenceTransformer` fallback for embeddings.\\n- The explicit LLM output repair loop and the development of deterministic fallback heuristics (e.g., keyword counts, README presence) for robust scoring even when LLM calls fail.\\n- The circuit breaker pattern for LLM API failures.\\n- Comprehensive observability features, including persisting raw LLM outputs, retrieved contexts, and exact prompts for auditability. \\nThese additions significantly enhance the system's robustness, maintainability, and overall value, demonstrating a deep understanding of real-world challenges in AI-driven backend services.\",\n        \"project_breakdown\": {\n            \"creativity\": 5,\n            \"resilience\": 5,\n            \"correctness\": 5,\n            \"code_quality\": 5,\n            \"documentation\": 5,\n            \"project_feedback\": \"The candidate's project report demonstrates an exceptional understanding of the case study brief and backend engineering principles combined with advanced AI workflows. All core requirements, including API endpoints, asynchronous processing, RAG implementation, and LLM chaining for CV and project evaluation, are thoroughly addressed with well-justified design choices.\\n\\n**Correctness:** The proposed architecture, data flow, and component interactions are fully aligned with the brief's objectives. The detailed breakdown of API endpoints, database schemas, and the evaluation pipeline (CV, Project, Final Synthesis) shows a complete and correct interpretation of the requirements.\\n\\n**Code Quality (based on design):** While no code was provided, the report's emphasis on modularity (e.g., LLM provider adapter), clear separation of concerns, well-structured database schemas for auditability and traceability, and the use of robust tools like Celery with appropriate configurations (`acks_late=True`, idempotent tasks) strongly indicates a high standard for code quality and maintainability.\\n\\n**Resilience & Error Handling:** This is a standout aspect. The candidate has gone above and beyond by implementing comprehensive strategies for resilience, including: \\n- Robust asynchronous task handling with Celery (retries, exponential backoff).\\n- Sophisticated LLM API failure management (retries, exponential backoff, transient vs. permanent error classification, circuit breaker pattern).\\n- Advanced LLM output validation (`jsonschema`), a repair loop with re-prompting, and deterministic fallback heuristics for critical failures.\\n- Consideration for various edge cases like poorly parsed PDFs, oversized documents, non-English content, and rate limiting. \\nThis demonstrates a production-ready mindset.\\n\\n**Documentation & Explanation:** The report is exceptionally clear, well-structured, and insightful. Every design decision is thoroughly explained and justified, from the choice of LLM and vector database to prompt engineering strategies and error handling mechanisms. The detailed descriptions of database schemas and workflow logic make the proposed system easy to understand and evaluate.\\n\\n**Creativity:** The candidate exhibits outstanding creativity through several thoughtful enhancements and proactive solutions:\\n- The inclusion of a `/health` endpoint for monitoring.\\n- Storing `parsed_text` in the database for efficient reprocessing.\\n- Implementing a local `SentenceTransformer` fallback for embeddings.\\n- The explicit LLM output repair loop and the development of deterministic fallback heuristics (e.g., keyword counts, README presence) for robust scoring even when LLM calls fail.\\n- The circuit breaker pattern for LLM API failures.\\n- Comprehensive observability features, including persisting raw LLM outputs, retrieved contexts, and exact prompts for auditability. \\nThese additions significantly enhance the system's robustness, maintainability, and overall value, demonstrating a deep understanding of real-world challenges in AI-driven backend services.\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Upload",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "cv",
+							"type": "file",
+							"src": "/D:/Muhammad Henry Aditya_CV.pdf"
+						},
+						{
+							"key": "project_report",
+							"type": "file",
+							"src": "/D:/project_report_test.pdf"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/upload",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Evaluate",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"job_title\": \"Backend Engineer\",\r\n  \"cv_id\": \"4dcb807967fa4d09bc5ddd5abd1ac431\",\r\n  \"project_id\": \"06311193ad3b4c90aa3b0593bfcf57ea\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/evaluate",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"evaluate"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Evaluate",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"job_title\": \"Backend Engineer\",\r\n  \"cv_id\": \"30dffd342b5b435db73ecff013c07df5\",\r\n  \"project_id\": \"103933da14e341d38314cefaf2ffbc4e\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/evaluate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"evaluate"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "date",
+							"value": "Sun, 09 Nov 2025 07:30:12 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "59"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"9a30fd876a9d441694c83093d65d3af7\",\n    \"status\": \"queued\"\n}"
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
